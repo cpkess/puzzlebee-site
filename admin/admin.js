@@ -146,7 +146,7 @@ async function loadQueue() {
     .eq('status', 'pending_review')
     .order('created_at', { ascending: true });
 
-  if (error) { container.innerHTML = `<p style="color:var(--red);padding:20px">${error.message}</p>`; return; }
+  if (error) { container.innerHTML = `<p style="color:var(--red);padding:20px">${esc(error.message)}</p>`; return; }
 
   queueData = data;
   queueBadge = data.length;
@@ -234,7 +234,7 @@ async function loadPuzzles() {
     .order('created_at', { ascending: false })
     .limit(500);
 
-  if (error) { tbody.innerHTML = `<tr><td colspan="8" style="color:var(--red);padding:16px">${error.message}</td></tr>`; return; }
+  if (error) { tbody.innerHTML = `<tr><td colspan="8" style="color:var(--red);padding:16px">${esc(error.message)}</td></tr>`; return; }
   puzzlesData = data;
   renderPuzzlesTable();
 }
@@ -901,7 +901,7 @@ async function loadUsers() {
     .order('created_at', { ascending: false })
     .limit(500);
 
-  if (error) { tbody.innerHTML = `<tr><td colspan="5" style="color:var(--red);padding:16px">${error.message}</td></tr>`; return; }
+  if (error) { tbody.innerHTML = `<tr><td colspan="5" style="color:var(--red);padding:16px">${esc(error.message)}</td></tr>`; return; }
   usersData = data;
   renderUsersTable();
 }
@@ -928,7 +928,7 @@ function renderUsersTable() {
       <td>${fmtDate(u.created_at)}</td>
       <td>
         <label class="toggle" title="Toggle admin">
-          <input type="checkbox" ${u.is_admin ? 'checked' : ''} onchange="toggleAdmin('${u.id}', this, '${esc(u.username || u.id)}')">
+          <input type="checkbox" ${u.is_admin ? 'checked' : ''} data-username="${esc(u.username || u.id)}" onchange="toggleAdmin('${u.id}', this, this.dataset.username)">
           <span class="toggle__track"></span>
           <span class="toggle__thumb"></span>
         </label>
@@ -982,7 +982,7 @@ async function loadSupport() {
   if (supportFilter !== 'all') query = query.eq('status', supportFilter);
 
   const { data, error } = await query;
-  if (error) { container.innerHTML = `<p style="color:var(--red);padding:20px">${error.message}</p>`; return; }
+  if (error) { container.innerHTML = `<p style="color:var(--red);padding:20px">${esc(error.message)}</p>`; return; }
   supportData = data;
   renderSupportList();
 }
@@ -1072,7 +1072,8 @@ function esc(str) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────────
