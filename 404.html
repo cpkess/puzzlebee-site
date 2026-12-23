@@ -18,10 +18,10 @@
   <meta property="og:url" content="https://puzzlebee.app/">
   <meta property="og:title" content="PuzzleBee">
   <meta property="og:description" content="PuzzleBee is the home for your jigsaw puzzles: track what you own, time your solves and see what your friends finish.">
-  <meta property="og:image" content="https://puzzlebee.app/assets/img/og.png">
+  <meta property="og:image" content="https://puzzlebee.app/assets/img/og.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PuzzleBee on iPhone: a home for your jigsaw puzzles. Coming soon to the App Store.">
+  <meta property="og:image:alt" content="PuzzleBee on iPhone: a home for your jigsaw puzzles. Free on the App Store.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/style.css">
   <!-- Safari's PuzzleBee banner. Its Open button also turns links back on for
@@ -58,8 +58,6 @@
     .actions { display: flex; flex-direction: column; gap: 12px; }
     .actions .btn { justify-content: center; }
     .hint { font-size: 0.8125rem; color: var(--ink3); margin: 16px 0 0 !important; }
-    .btn--soon { cursor: default; color: var(--ink3); }
-    .btn--soon:hover { opacity: 1; transform: none; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -73,7 +71,7 @@
         <a href="/about.html" class="nav__link--hide">About</a>
         <a href="/press.html" class="nav__link--hide">Press</a>
         <a href="/support.html" class="nav__link--hide">Support</a>
-        <span class="nav__soon">Coming soon</span>
+        <a class="nav__get" href="https://apps.apple.com/app/id6776897922">Get the app</a>
       </div>
     </div>
   </nav>
@@ -88,7 +86,7 @@
         <p id="invite-body">Track the puzzles you own, time your solves, and see what your friends finish.</p>
         <div class="actions">
           <a class="btn btn--honey" id="invite-open" href="#">Add as a friend in PuzzleBee</a>
-          <span class="btn btn--ghost btn--soon" aria-disabled="true">Coming soon to the App Store</span>
+          <a class="btn btn--ghost" href="https://apps.apple.com/app/id6776897922">Get it on the App Store</a>
         </div>
         <p class="hint">Already have the app? The first button opens it.</p>
       </div>
@@ -100,7 +98,7 @@
         <p class="meta" id="puzzle-meta"></p>
         <div class="actions">
           <a class="btn btn--honey" id="puzzle-open" href="#">Open in PuzzleBee</a>
-          <span class="btn btn--ghost btn--soon" aria-disabled="true">Coming soon to the App Store</span>
+          <a class="btn btn--ghost" href="https://apps.apple.com/app/id6776897922">Get it on the App Store</a>
         </div>
         <p class="hint">Already have the app? The first button opens it.</p>
       </div>

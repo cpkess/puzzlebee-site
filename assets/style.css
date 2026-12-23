@@ -101,12 +101,13 @@ section + section { border-top: 1px solid var(--border); }
 .nav__links a { font-size: 0.875rem; font-weight: 600; color: var(--ink2); }
 .nav__links a:hover { color: var(--ink); text-decoration: none; }
 .nav__links a[aria-current="page"] { color: var(--ink); font-weight: 700; }
-.nav__soon {
+.nav__links a.nav__get {
   font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--honey-mist); color: var(--honey-deep);
-  border: 1px solid rgba(232,169,60,0.35);
-  padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+  background: var(--ink); color: var(--cream); font-weight: 600;
+  padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+  transition: opacity 0.15s;
 }
+.nav__links a.nav__get:hover { color: var(--cream); opacity: 0.85; }
 
 /* ── Buttons ── */
 .btn {
@@ -121,18 +122,12 @@ section + section { border-top: 1px solid var(--border); }
 .btn--ink   { background: var(--ink); color: var(--cream); }
 .btn--ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--cream200); }
 
-/* "Coming soon to the App Store". Not a link until the app is live; when it is,
-   swap each for Apple's official badge pointing at apps.apple.com/app/id6776897922. */
-.store-soon {
-  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
-  min-height: 52px; padding: 9px 22px 10px;
-  background: var(--ink); color: var(--cream);
-  border-radius: 14px; cursor: default; user-select: none;
-}
-.store-soon__sub { font: 500 0.625rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--honey-soft); }
-.store-soon__main { font-size: 1.125rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
-.store-soon--light { background: var(--cream); color: var(--ink); }
-.store-soon--light .store-soon__sub { color: var(--honey-deep); }
+/* Apple's official "Download on the App Store" badge (black on light, white on dark).
+   Keep the artwork unaltered and at least 40px tall, per Apple's marketing guidelines. */
+.store-badge { display: inline-flex; line-height: 0; border-radius: 9px; }
+.store-badge img { height: 52px; width: auto; }
+.store-badge:hover { opacity: 0.88; }
+.store-badge:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
 .store-note { font-size: 0.8125rem; color: var(--ink3); }
 
 /* ── Labels ── */
